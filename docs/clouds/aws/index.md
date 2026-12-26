@@ -1,6 +1,6 @@
 ---
 description: Datero on AWS.
-icon: simple/amazonwebservices
+icon: material/aws
 ---
 
 # AWS
