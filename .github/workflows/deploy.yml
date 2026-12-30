@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         lfs: true
 
@@ -26,12 +26,12 @@ jobs:
       run: git lfs pull
 
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: 3.x
 
     - name: Cache dependencies
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         key: mkdocs-material-${{ github.ref }}
         path: .cache
@@ -47,7 +47,7 @@ jobs:
         tar -czvf $ARTIFACT site/*
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: docs
         path: ${{ env.ARTIFACT }}
